@@ -15,6 +15,9 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # so it won't be run twice on AeroSpace restart
 after-startup-command = ['exec-and-forget sketchybar', 'exec-and-forget borders']
 
+# Start aerospace when computer restarts
+start-at-login = true
+
 # Notify Sketchybar about workspace change
 exec-on-workspace-change = ['/bin/bash', '-c',
     'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
@@ -106,3 +109,64 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     ]
     outer.left = 15
     outer.right = 15
+
+# =============================================================================
+# Window Detection Rules - Auto-move apps to specific workspaces
+# Note: 'workspace' command not supported in on-window-detected, so windows
+# move silently. Use alt-1 through alt-7 to switch to your workspaces.
+# =============================================================================
+
+# Workspace 1: Web Browsers
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'org.mozilla.firefox'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.brave.Browser'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace 1'
+
+# Workspace 2: Code Editor
+[[on-window-detected]]
+if.app-id = 'com.todesktop.230313mzl4w4u92'
+run = 'move-node-to-workspace 2'
+
+# Workspace 3: Terminals
+[[on-window-detected]]
+if.app-id = 'com.apple.Terminal'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'dev.warp.Warp-Stable'
+run = 'move-node-to-workspace 3'
+
+# Workspace 4: Communication
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = 'move-node-to-workspace 4'
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 4'
+
+# Workspace 5: Database
+[[on-window-detected]]
+if.app-id = 'io.beekeeperstudio.desktop'
+run = 'move-node-to-workspace 5'
+
+# Workspace 6: Notes
+[[on-window-detected]]
+if.app-id = 'notion.id'
+run = 'move-node-to-workspace 6'
+
+# Workspace 7: Design
+[[on-window-detected]]
+if.app-id = 'com.figma.Desktop'
+run = 'move-node-to-workspace 7'
